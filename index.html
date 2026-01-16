@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard de Escalas de Enfermagem</title>
+    <!-- Importando bibliotecas para Excel e Gráficos -->
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="theme-switch-wrapper">
+        <label class="theme-switch" for="checkbox">
+          <input type="checkbox" id="checkbox" />
+          <div class="slider"></div>
+        </label>
+      </div>
+      <header>
+        <h1>Monitoramento de Escalas de Enfermagem</h1>
+        <p>Carregue a planilha (.xlsx) para visualizar os indicadores</p>
+      </header>
+
+      <div class="upload-section">
+        <input type="file" id="excelInput" accept=".xlsx, .xls" />
+        <p class="upload-instruction">
+          Formato esperado das colunas:
+          <strong>Nome, Data, Turno, Status</strong> (Presente, Falta, Atestado)
+        </p>
+      </div>
+
+      <div id="dashboard">
+        <div class="print-actions">
+          <button class="print-btn" onclick="window.print()">
+            🖨️ Imprimir / Salvar PDF
+          </button>
+        </div>
+        <!-- KPIs -->
+        <div class="kpi-grid">
+          <div class="card">
+            <h3>Total de Registros</h3>
+            <div class="value" id="totalRecords">0</div>
+          </div>
+          <div class="card alert">
+            <h3>Conflitos Detectados</h3>
+            <div class="value" id="conflictsCount">0</div>
+          </div>
+          <div class="card">
+            <h3>Índice de Absenteísmo</h3>
+            <div class="value" id="absenceRate">0%</div>
+          </div>
+        </div>
+
+        <!-- Gráficos -->
+        <div class="charts-grid">
+          <div class="chart-container">
+            <canvas id="shiftChart"></canvas>
+            <div id="shiftLegend" class="chart-legend"></div>
+          </div>
+          <div class="chart-container">
+            <canvas id="statusChart"></canvas>
+            <div id="statusLegend" class="chart-legend"></div>
+          </div>
+        </div>
+
+        <!-- Tabela de Faltas -->
+        <div id="absenteeismTableContainer" class="report-section">
+          <h3>Relatório de Faltas</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Data</th>
+                <th>Turno</th>
+              </tr>
+            </thead>
+            <tbody id="absenteeismTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Tabela de Atestados -->
+        <div id="medicalCertificatesTableContainer" class="report-section">
+          <h3 class="text-warning">Relatório de Atestados Médicos</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Data</th>
+                <th>Turno</th>
+              </tr>
+            </thead>
+            <tbody id="medicalCertificatesTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Tabela de Conflitos -->
+        <div id="conflictsTableContainer" class="report-section">
+          <h3 class="text-danger">Relatório de Conflitos (Duplicidades)</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Data</th>
+                <th>Turno</th>
+              </tr>
+            </thead>
+            <tbody id="conflictsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
